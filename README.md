@@ -34,8 +34,9 @@ ZCode 官方放出的**开源版**是「故意阉割版」：主体代码齐全�
 | **搜图（Image Search）** | 仅 CDN 定义 | ✅ image-search-plugin |
 | **插件/技能创建器、ZCode 指南** | 无 | ✅ plugin-creator / skill-creator / zcode-guide |
 | **旧会话恢复、捆绑技能集** | 无 | ✅ restore-legacy-sessions-plugin / bundled-skills |
+| **Visualize**（可交互讲解 / 图表 / 设计预览） | 无 | ✅ visualize-plugin |
 
-> 共 **15 个官方插件包**，详见 [RESTORATION.md](RESTORATION.md)。
+> 共 **16 个官方插件包**，详见 [RESTORATION.md](RESTORATION.md)。
 
 ---
 
@@ -45,7 +46,7 @@ ZCode 官方放出的**开源版**是「故意阉割版」：主体代码齐全�
 .
 ├── apps/  packages/  scripts/ ...   ← 上游 ZCode 开源代码（原样保留，Apache-2.0）
 ├── restored/                        ← ★复原层（从官方正式版提取）
-│   ├── glm/packages/                ←   15 个官方插件
+│   ├── glm/packages/                ←   16 个官方插件
 │   ├── tools/cua-helper/            ←   Computer Use 原生助手
 │   └── MANIFEST.sha256              ←   完整性校验清单
 ├── apply-restoration.ps1            ← 一键还原（Windows）
@@ -87,9 +88,9 @@ powershell -ExecutionPolicy Bypass -File .\tests\restoration-selftest.ps1
 
 ## 来源
 
-- 素材来自官方正式版 **ZCode v3.14.3（Windows x64）**
-- 下载直链：`https://cdn-zcode.z.ai/zcode/electron/releases/3.14.3/windows-x64/ZCode-3.14.3-win-x64.exe`
-- 构建信息：`appVersion 3.14.3` / `buildCommitId ab4d5e6b` / `buildTime 2026-09-22T03:05:10Z` / Electron 41.0.3
+- 素材来自官方正式版 **ZCode v3.16.2（Windows x64）**
+- 下载直链：`https://cdn-zcode.z.ai/zcode/electron/releases/3.16.2/windows-x64/ZCode-3.16.2-win-x64.exe`
+- 构建信息：`appVersion 3.16.2`（`3.16.2.8769`）/ Electron 41.0.3 / Chrome 146.0.7680.80 / 安装包 190,748,280 字节
 - 上游开源仓：`zai-org/ZCode`（Apache-2.0）
 
 ---

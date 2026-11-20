@@ -11,7 +11,7 @@
    `glm/packages/zcode-cua-plugin/index.js`，内容为
    `// Computer Use is not available in this build.`（即开源版里 Computer Use 的桩）。
 2. **执行还原**：调用 `apply-restoration.ps1 -Target <临时目录>`。
-3. **逐文件校验**：读取 `restored/MANIFEST.sha256`（共 **1029** 个文件），
+3. **逐文件校验**：读取 `restored/MANIFEST.sha256`（共 **1376** 个文件），
    对每个文件比对**存在性**与 **sha256**。
 4. 统计 `ok / missing / mismatch`，全对则 `PASS`。
 
@@ -39,12 +39,13 @@
   - restore-legacy-sessions-plugin
   - skill-creator-plugin
   - spreadsheets-plugin
+  - visualize-plugin
   - zcode-cua-plugin
   - zcode-guide-plugin
 
 == Result ==
-total   : 1029
-ok      : 1029
+total   : 1376
+ok      : 1376
 missing : 0
 mismatch: 0
 SELFTEST: PASS
@@ -52,8 +53,8 @@ SELFTEST: PASS
 
 | 指标 | 数值 |
 |---|---|
-| 校验文件总数 | **1029** |
-| 通过（sha256 一致） | **1029** |
+| 校验文件总数 | **1376** |
+| 通过（sha256 一致） | **1376** |
 | 缺失 | 0 |
 | 内容不符 | 0 |
 | **结论** | ✅ **PASS** |
@@ -62,9 +63,9 @@ SELFTEST: PASS
 
 ## 结论
 
-- 复原脚本可**完整还原** 15 个官方插件与 Computer Use 原生助手，**逐字节与源一致**。
+- 复原脚本可**完整还原** 16 个官方插件与 Computer Use 原生助手，**逐字节与源一致**。
 - 空桩会被**正确覆盖**（`Copy-Item -Force`）。
-- 覆盖范围：`glm/packages/**`（15 个插件） + `tools/cua-helper/**`，共 1029 个文件。
+- 覆盖范围：`glm/packages/**`（16 个插件） + `tools/cua-helper/**`，共 1376 个文件。
 
 ## 说明（范围与边界）
 
@@ -72,3 +73,5 @@ SELFTEST: PASS
 - **运行时实测**（把复原层装进已构建的 ZCode 后，Computer Use 能否真正驱动桌面软件）
   需要**带图形界面的桌面环境 + 已登录的 ZCode**，请在实际使用机器上按 `README` 的用法执行。
 - 复原素材的**逐文件 sha256 清单**见 `restored/MANIFEST.sha256`，可随时独立复验。
+- 本次复原素材来自 **ZCode v3.16.2（Windows x64）**，用于修复 issue #1 报告的
+  「3.16.2 下 computer-use 不可用」——旧复原层取自 3.14.3，跨两个大版本后插件接口已变。
